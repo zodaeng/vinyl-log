@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Vinyl Log</title>
 <meta name="theme-color" content="#EDEDEA">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -112,6 +112,10 @@ h2{margin:0;font-size:12px;font-weight:400;color:var(--sub);letter-spacing:.02em
 .kv{display:grid;grid-template-columns:104px minmax(0,1fr);row-gap:10px;font-size:14px}
 .kv dt{color:var(--sub)}
 .kv dd{margin:0;word-break:break-word}
+.hint{background:var(--card);border-radius:var(--r);padding:12px 14px;font-size:14px;display:grid;gap:6px;margin-top:8px}
+.hint b{font-weight:500;line-height:1.45}
+.hint>div{margin-top:6px}
+.hint>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .barrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:8px 0;font-size:14px}
 .barrow.art{grid-template-columns:36px minmax(0,1fr) auto;align-items:center}
 .barrow.art .cv,.barrow.art .disc{grid-row:1/3}
@@ -182,6 +186,42 @@ label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:400;
 @keyframes slidein{from{opacity:0;transform:translateX(44px)}to{opacity:1;transform:none}}
 @keyframes slideout{to{opacity:0;transform:translateX(-44px)}}
 @media (prefers-reduced-motion:reduce){.first *{animation:none!important}.cta,.pick,.round,.rkey{transition:none}}
+/* 글자와 버튼 한 단계 작게 (2026-12-03) */
+h1{font-size:21px}.first h1{font-size:24px}.first .info b{font-size:17px}.pickc .s{font-size:12px}
+h2{font-size:11px;letter-spacing:.03em}.date{font-size:11px}.note{font-size:12px}.empty{font-size:13px}
+.cta{height:44px;font-size:14px}.pick{min-height:36px;font-size:13px;padding:0 12px}.fld .pick{min-height:34px;font-size:13px}.mini{font-size:12px}
+.seg button{min-height:34px;font-size:13px}.chip{font-size:10px;padding:2px 6px}
+.stat b{font-size:17px}.stat span{font-size:10.5px}
+.row{min-height:56px;gap:11px}.t b{font-size:13.5px}.t>span{font-size:11.5px}
+.todo{font-size:13px;min-height:42px}.kv{font-size:13px;grid-template-columns:96px minmax(0,1fr)}.msg{font-size:13px}
+.hero b{font-size:15.5px}.hero span{font-size:12px}
+.barrow{font-size:13px}.barrow .v{font-size:12px}.hint{font-size:13px}
+.bar b,.back{font-size:14px}.round,.rkey{width:38px;height:38px}.round svg,.rkey svg{width:16px;height:16px}
+input[type=text],input[type=number],input[type=date],input[type=search],input[type=url],select,textarea{font-size:15px;min-height:42px}
+.fld,label,.dbox{font-size:11.5px}.dd .opt{font-size:14px;min-height:42px}.sync{font-size:11px}
+/* 아티스트 묶기 제안: 한 줄 정리 */
+.hint{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:12px 12px 12px 14px}
+.hint .note{grid-column:1;font-size:12px}.hint b{grid-column:1}
+.hint>div{grid-column:2;grid-row:1/3;margin:0;display:flex;gap:6px}.hint .pick{min-height:34px;padding:0 12px;font-size:13px}
+/* 결산 구매 영역 */
+.buy{display:flex;flex-direction:column;gap:14px;padding-top:4px}
+.buy-sum b{display:block;font-size:19px;font-weight:500;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.15}
+.buy-sum span{display:block;font-size:11px;color:var(--sub);margin-top:4px}
+.buy-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.buy-3 div{padding:11px 0 10px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.buy-3 div+div{padding-left:12px;border-left:1px solid var(--line)}
+.buy-3 b{font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.buy-3 span{font-size:10.5px;color:var(--sub)}
+.buy-m{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;height:92px;align-items:end;padding-top:18px}
+.buy-m div{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:5px}
+.buy-m i{display:block;width:100%;min-height:1px;background:var(--keylo);border-radius:1px}
+.buy-m .top i{background:var(--ink)}
+.buy-m span{font-size:9.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.buy-m .top span{color:var(--ink)}
+.buy-m em{position:absolute;top:-18px;right:0;font-style:normal;font-size:10px;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.buy-m div:nth-child(-n+6) em{right:auto;left:0}
+h2.cap2{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+h2.cap2 span+span{color:var(--mute)}
 </style>
 </head>
 <body>
@@ -453,9 +493,17 @@ function viewHome() {
 
 /* ---------- 소장 ---------- */
 function viewLP() {
-  var opts = [['id', '번호순'], ['new', '최근 들인 순'], ['last', '최근 들은 순'], ['count', '많이 들은 순']];
+  var opts = [['id', '번호순'], ['artist', '아티스트순'], ['album', '앨범명순'], ['new', '최근 들인 순'], ['last', '최근 들은 순'], ['count', '청음 횟수순']];
   return '<div style="display:grid;grid-template-columns:minmax(0,1fr) 128px 48px;gap:8px;align-items:center"><input id="q" type="search" placeholder="아티스트, 앨범명" aria-label="검색" value="' + h(UI.q) + '"><select id="sort" aria-label="정렬">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (UI.sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select><button class="rkey" data-act="lp-new" aria-label="LP 추가">' + svg('plus') + '</button></div>' +
     '<div class="list" id="lp-list">' + lpList() + '</div>';
+}
+// 가나다·ABC 순서. 아티스트는 맨 앞의 The를 빼고 비교합니다(The Beatles는 B).
+var COL = (typeof Intl !== 'undefined' && Intl.Collator) ? new Intl.Collator(['en', 'ko', 'ja'], { sensitivity: 'base', numeric: true }) : null;
+function abc(a, b, art) {
+  a = str(a).trim(); b = str(b).trim();
+  if (art) { a = a.replace(/^the\s+/i, ''); b = b.replace(/^the\s+/i, ''); }
+  if (!a || !b) return (a ? 0 : 1) - (b ? 0 : 1);
+  return COL ? COL.compare(a, b) : a.localeCompare(b);
 }
 function lpList() {
   var q = UI.q.trim().toLowerCase();
@@ -464,6 +512,8 @@ function lpList() {
   if (UI.sort === 'count') rows.sort(function (a, b) { return b.n - a.n || str(a.r.id).localeCompare(str(b.r.id)); });
   else if (UI.sort === 'last') rows.sort(function (a, b) { return b.last.localeCompare(a.last); });
   else if (UI.sort === 'new') rows.sort(function (a, b) { return str(b.r.id).localeCompare(str(a.r.id)); });
+  else if (UI.sort === 'artist') rows.sort(function (a, b) { return abc(a.r['아티스트'], b.r['아티스트'], true) || num(a.r['발매연도']) - num(b.r['발매연도']) || abc(a.r['앨범명'], b.r['앨범명']) || str(a.r.id).localeCompare(str(b.r.id)); });
+  else if (UI.sort === 'album') rows.sort(function (a, b) { return abc(a.r['앨범명'], b.r['앨범명']) || str(a.r.id).localeCompare(str(b.r.id)); });
   else rows.sort(function (a, b) { return str(a.r.id).localeCompare(str(b.r.id)); });
   return (rows.map(function (x) {
       var r = x.r, bad = needsCheck(r);
@@ -642,6 +692,36 @@ function pageWishForm(id) {
     '<button class="cta' + (id ? ' ghost' : '') + '" type="submit">저장</button>' + (id ? '<button class="cta danger" type="button" data-act="wish-del" data-id="' + h(id) + '">삭제</button>' : '') + '</form>';
 }
 
+// 결산 맨 아래 구매 영역. 큰 금액 하나, 가는 선 사이의 세 숫자, 달마다 쓴 돈을 보여 줍니다.
+function buyD(y, bought, spent, paid, gifts, smon, smax) {
+  var mi = smon.indexOf(Math.max.apply(null, smon));
+  return '<section class="buy"><h2 class="cap2"><span>구매</span><span>' + y + '년 도착 기준</span></h2>' +
+    '<div class="buy-sum"><b>' + won(spent) + '</b><span>올해 LP에 쓴 돈</span></div>' +
+    '<div class="buy-3"><div><b>' + bought.length + '장</b><span>들인 LP</span></div><div><b>' + (paid ? won(spent / paid) : '–') + '</b><span>장당 평균</span></div><div><b>' + gifts + '장</b><span>선물</span></div></div>' +
+    '<div class="buy-m">' + smon.map(function (m, i) { return '<div' + (m && i === mi ? ' class="top"' : '') + '>' + (m && i === mi ? '<em>' + won(m) + '</em>' : '') + '<i style="height:' + (m ? Math.max(4, Math.round(m / smax * 100)) : 0) + '%"></i><span>' + (i + 1) + '</span></div>'; }).join('') + '</div></section>';
+}
+/* ---------- 아티스트 묶기 ---------- */
+// 설정 시트의 '아티스트 묶기' 행에 {"Vince Guaraldi Trio":"Vince Guaraldi"}처럼 저장합니다.
+// 값이 빈 글자면 '따로 보기'로 정한 것이라 다시 제안하지 않습니다. 결산 순위에서만 씁니다.
+var ALIAS = '아티스트 묶기';
+function aliasMap() { try { var o = JSON.parse(str(setting(ALIAS, '{}'))); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+function setAlias(from, to) { var m = aliasMap(); if (to === null) delete m[from]; else m[from] = to; put('설정', ALIAS, { '값': JSON.stringify(m) }); save(); sync(); }
+function isVarious(n) { return /^various(\s+artists?)?$/i.test(n); }
+function artKey(n) { n = str(n).trim(); var m = aliasMap(); return m[n] ? str(m[n]) : n; }
+// 이름 끝에 Trio, Quartet, Band 같은 말만 붙은 아티스트를 찾아 '묶을까요?' 후보로 냅니다.
+var SUFFIX = /\s*(?:,\s*)?(?:and his|& his|and the|& the)?\s*(?:trio|quartet|quintet|sextet|septet|octet|band|orchestra|ensemble|group|combo|big band)$/i;
+function aliasHints() {
+  var m = aliasMap(), names = {}, out = [];
+  T('LP').forEach(function (r) { var n = str(r['아티스트']).trim(); if (n && !isVarious(n)) names[n.toLowerCase()] = n; });
+  Object.keys(names).forEach(function (k) {
+    var n = names[k], base = n.replace(/^the\s+/i, '').replace(SUFFIX, '').trim();
+    if (!base || base.toLowerCase() === k) return;
+    var to = names[base.toLowerCase()] || names[('the ' + base).toLowerCase()];
+    if (to && !(n in m)) out.push([n, to]);
+  });
+  return out;
+}
+
 /* ---------- 결산 ---------- */
 function topOf(map, n) { return Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) { return b.c - a.c || b.m - a.m; }).slice(0, n); }
 function bars(list, unit, withArt) {
@@ -655,23 +735,39 @@ function viewStat() {
   ls.forEach(function (r) {
     var m = logMin(r), d = str(r['날짜']), a = lp(r.LP); mins += m; days[d] = 1;
     var e = byLP[r.LP] || (byLP[r.LP] = { name: lpName(r.LP), c: 0, m: 0, id: str(r.LP) }); e.c++; e.m += m;
-    var an = a ? str(a['아티스트']).trim() : ''; if (an && !/^various(\s+artists?)?$/i.test(an)) { var ea = byArt[an] || (byArt[an] = { name: an, c: 0, m: 0 }); ea.c++; ea.m += m; }
+    var an = a ? artKey(a['아티스트']) : ''; if (an && !isVarious(an)) { var ea = byArt[an] || (byArt[an] = { name: an, c: 0, m: 0 }); ea.c++; ea.m += m; }
     logSides(r).forEach(function (s) { var k = r.LP + '|' + s['면']; var es = bySide[k] || (bySide[k] = { name: lpName(r.LP) + ' ' + s['면'] + '면', c: 0, m: 0 }); es.c++; es.m += num(s['시간']); });
     var dt = new Date(d + 'T00:00:00'); if (!isNaN(dt)) { mon[dt.getMonth()] += m; wk[dt.getDay()]++; }
   });
   var bought = T('LP').filter(function (r) { return str(r['도착일']).slice(0, 4) === String(y); });
+  // 그해 말까지 도착한 소장 LP를 아티스트별로 셉니다. 도착일이 비어 있으면 올해 이후 결산에만 넣습니다.
+  var own = {}, ownN = 0, nowY = new Date().getFullYear();
+  T('LP').forEach(function (r) {
+    var ay = str(r['도착일']).slice(0, 4); if (ay ? ay > String(y) : y < nowY) return;
+    ownN++; var an = artKey(r['아티스트']); if (!an || isVarious(an)) return;
+    var e = own[an] || (own[an] = { name: an, c: 0, m: 0, n: 0 }); e.c++;
+  });
+  var ownTop = Object.keys(own).map(function (k) { return own[k]; }).sort(function (a, b) { return b.c - a.c || abc(a.name, b.name, true); }).slice(0, 5);
+  var hints = aliasHints(), ties = ownTop.filter(function (x) { return ownTop[0] && x.c === ownTop[0].c; }).length;
+  var gifts = bought.filter(function (r) { return str(r['구매가']) !== '' && num(r['구매가']) === 0; }).length, smon = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  bought.forEach(function (r) { var mo = +str(r['도착일']).slice(5, 7); if (mo) smon[mo - 1] += num(r['구매가']); });
+  var smax = Math.max.apply(null, smon.concat([1]));
   var spent = bought.reduce(function (a, r) { return a + num(r['구매가']); }, 0), paid = bought.filter(function (r) { return num(r['구매가']) > 0; }).length;
   var mmax = Math.max.apply(null, mon.concat([1])), best = topOf(byLP, 1)[0];
   var wn = ['일', '월', '화', '수', '목', '금', '토'], wl = wn.map(function (n, i) { return { name: n + '요일', c: wk[i], m: 0 }; });
   return '<div class="top"><h1 style="margin:0">' + y + ' 결산</h1>' + (Object.keys(years).length > 1 ? '<select id="year" aria-label="연도" style="width:110px">' + Object.keys(years).sort().reverse().map(function (k) { return '<option' + (String(y) === k ? ' selected' : '') + '>' + k + '</option>'; }).join('') + '</select>' : '') + '</div>' +
     '<div class="stats two"><div class="stat"><b>' + ls.length + '회</b><span>청음 횟수, ' + Object.keys(days).length + '일</span></div><div class="stat"><b>' + (Math.round(mins / 6) / 10) + '시간</b><span>청음 시간</span></div>' +
-    '<div class="stat"><b>' + bought.length + '장</b><span>올해 들인 LP</span></div><div class="stat"><b>' + won(spent) + '</b><span>구매 금액' + (paid ? ', 장당 ' + won(spent / paid) : '') + '</span></div></div>' +
-    (best ? '<button class="hero" style="border:0;width:100%" data-act="lp-open" data-id="' + h(best.id) + '">' + art(lp(best.id), best.id, 'big') + '<div style="min-width:0"><span>' + y + '년 가장 많이 들은 판</span><b>' + h(best.name) + '</b><span>' + best.c + '회, ' + Math.round(best.m) + '분</span></div></button>' : '') +
-    '<h2>많이 들은 LP</h2><div>' + bars(topOf(byLP, 5), '회', true) + '</div>' +
-    '<h2>많이 들은 면</h2><div>' + bars(topOf(bySide, 5), '회') + '</div>' +
-    '<h2>많이 들은 아티스트</h2><div>' + bars(topOf(byArt, 5), '회') + '</div>' +
+    '<div class="stat"><b>' + bought.length + '장</b><span>올해 들인 LP' + '</span></div>' +
+    '<div class="stat"><b>' + (ownTop[0] ? h(ownTop[0].name) : '–') + '</b><span>소장 1위 아티스트' + (ownTop[0] ? ', ' + ownTop[0].c + '장' + (ties > 1 ? ' 공동 ' + ties + '명' : '') : '') + '</span></div></div>' +
+    (best ? '<button class="hero" style="border:0;width:100%" data-act="lp-open" data-id="' + h(best.id) + '">' + art(lp(best.id), best.id, 'big') + '<div style="min-width:0"><span>' + y + ' 올해의 바이닐</span><b>' + h(best.name) + '</b><span>' + best.c + '회, ' + Math.round(best.m) + '분</span></div></button>' : '') +
+    '<h2>청음 순위 · LP</h2><div>' + bars(topOf(byLP, 5), '회', true) + '</div>' +
+    '<h2>청음 순위 · 면</h2><div>' + bars(topOf(bySide, 5), '회') + '</div>' +
+    '<h2>청음 순위 · 아티스트</h2><div>' + bars(topOf(byArt, 5), '회') + '</div>' +
+    '<h2 class="cap2"><span>소장 순위 · 아티스트</span><span>' + y + '년 말 · ' + ownN + '장</span></h2><div>' + bars(ownTop, '장') + '</div>' +
+    hints.map(function (x) { return '<div class="hint"><span class="note">순위에서 한 아티스트로 셀까요?</span><b>' + h(x[0]) + '<br>' + h(x[1]) + '</b><div><button class="pick" data-act="alias-no" data-id="' + h(x[0]) + '">따로 보기</button><button class="pick on" data-act="alias-yes" data-id="' + h(x[0]) + '" data-to="' + h(x[1]) + '">묶기</button></div></div>'; }).join('') +
     '<h2>월별 청음 시간</h2><div class="months">' + mon.map(function (m, i) { return '<div><i style="height:' + Math.round(m / mmax * 100) + '%" title="' + Math.round(m) + '분"></i>' + (i + 1) + '</div>'; }).join('') + '</div>' +
-    '<h2>요일별 청음</h2><div>' + bars(wl, '회') + '</div>';
+    '<h2>요일별 청음</h2><div>' + bars(wl, '회') + '</div>' +
+    buyD(y, bought, spent, paid, gifts, smon, smax);
 }
 
 /* ---------- 설정과 장비 ---------- */
@@ -685,8 +781,15 @@ function pageSettings() {
     '<form class="form" data-form="cap"><label>권장 사용 시간 (h)<input type="text" inputmode="decimal" name="cap" value="' + h(st.cap) + '"></label><button class="cta ghost" type="submit">권장 시간 저장</button></form>' +
     '<h2>장비 기록</h2><div>' + (eq.map(function (r) { return '<div class="row"><div class="t"><b>' + h(r['장비']) + ' ' + h(r['작업']) + '</b><span>' + fmtFull(r['날짜']) + (str(r['비고']) ? ' · ' + h(r['비고']) : '') + '</span></div><button class="chip" style="border:0;min-height:36px" data-act="eq-del" data-id="' + h(r.id) + '">삭제</button></div>'; }).join('') || '<div class="empty">장비 기록이 없습니다</div>') + '</div>' +
     '<form class="form" data-form="eq"><div class="grid2"><label>날짜<input type="date" name="date" value="' + today() + '" required></label><label>장비<select name="dev"><option>바늘</option><option>턴테이블</option><option>카트리지</option><option>기타</option></select></label><label>작업<select name="work"><option>교체</option><option>구매</option><option>청소</option><option>수리</option></select></label><label>비고<input type="text" name="memo" autocomplete="off"></label></div><button class="cta ghost" type="submit">장비 기록 추가</button></form>' +
+    aliasSection() +
     '<h2>보관</h2><p class="note">모든 데이터는 연결된 구글 시트에 있습니다. 엑셀 파일이 필요하면 컴퓨터에서 시트를 열고 파일 메뉴의 다운로드를 쓰세요. 아래 버튼은 이 기기에 있는 사본을 파일로 내려받습니다.</p>' +
     '<button class="cta ghost" data-act="backup">사본 내려받기</button><button class="cta danger" data-act="unlink">이 기기에서 연결 끊기</button>';
+}
+
+function aliasSection() {
+  var m = aliasMap(), ks = Object.keys(m).filter(function (k) { return str(m[k]) !== ''; });
+  return '<h2>아티스트 묶기</h2><p class="note">결산 순위에서만 한 아티스트로 셉니다. 소장 목록의 표기는 그대로입니다.</p><div>' +
+    (ks.map(function (k) { return '<div class="row"><div class="t"><b>' + h(k) + '</b><span>' + h(m[k]) + ' 이름으로 셈</span></div><button class="chip" style="border:0;min-height:36px" data-act="alias-del" data-id="' + h(k) + '">풀기</button></div>'; }).join('') || '<div class="empty">묶은 아티스트가 없습니다</div>') + '</div>';
 }
 
 /* ---------- 페이지 열고 닫기 ---------- */
@@ -740,6 +843,9 @@ document.addEventListener('click', function (e) {
     put('LP', nid, row); parseSides(w['면별 시간']).forEach(function (s) { put('면', uid(), { LP: nid, '면': s.side, '시간': s.min }); });
     del('위시', id); save(); sync(); UI.tab = 'lp'; openPage('lp', nid); document.getElementById('page').scrollTop = 0;
   }
+  else if (act === 'alias-yes') { setAlias(id, b.getAttribute('data-to')); render(); }
+  else if (act === 'alias-no') { setAlias(id, ''); render(); }
+  else if (act === 'alias-del') { setAlias(id, null); repage(); }
   else if (act === 'eq-del') { if (confirmTap(b, 'eq' + id)) { del('장비', id); save(); sync(); repage(); } }
   else if (act === 'sync-now') { sync().then(repage); }
   else if (act === 'copy-code') { var ce = document.getElementById('code'); ce.focus(); ce.select(); ce.setSelectionRange(0, 99999); var done = function () { b.textContent = '복사했습니다'; }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ce.value).then(done, function () { try { document.execCommand('copy'); done(); } catch (e3) {} }); else { try { document.execCommand('copy'); done(); } catch (e4) {} } }
